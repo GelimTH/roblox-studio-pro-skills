@@ -1,0 +1,103 @@
+{
+  "name": "Behemoth_Aetherclad",
+  "concept": "../resources/concept_behemoth_aetherclad.jpg",
+  "units": "studs (1 Blender unit = 1 stud). Faces -Y, up +Z, mirror plane X=0. Only author the +X side of mirrored things.",
+  "tri_budget": 19500,
+  "expect_bbox": [9.8, 25.5, 14.0],
+
+  "palette": {
+    "body":    [0.50, 0.29, 0.18],
+    "plate":   [0.52, 0.49, 0.42],
+    "horn":    [0.86, 0.80, 0.62],
+    "crystal": [0.30, 0.85, 0.88],
+    "claw":    [0.24, 0.20, 0.18],
+    "eye":     [0.40, 1.00, 1.00]
+  },
+  "emissive": ["crystal", "eye"],
+
+  "chains": {
+    "spine": {
+      "note": "snout -> tail tip, all on X=0. The tail is part of the spine, so there is exactly one tail.",
+      "points": [
+        [0, -10.6, 5.0, 0.9],
+        [0, -9.6,  5.7, 1.5],
+        [0, -8.3,  6.4, 1.9],
+        [0, -6.9,  7.1, 2.4],
+        [0, -4.8,  7.8, 3.3],
+        [0, -2.0,  7.9, 3.2],
+        [0,  1.0,  7.6, 2.9],
+        [0,  3.4,  7.2, 2.4],
+        [0,  5.4,  6.4, 1.4],
+        [0,  7.5,  5.3, 1.05],
+        [0,  9.6,  4.6, 0.85],
+        [0, 11.6,  5.0, 0.7],
+        [0, 13.0,  6.2, 0.55]
+      ]
+    },
+    "front_leg": {
+      "mirror": true, "parent": "spine", "parent_index": 4,
+      "points": [[2.4, -4.8, 6.0, 1.9], [2.9, -5.4, 3.6, 1.45], [3.0, -5.0, 1.5, 1.15], [3.0, -5.8, 0.6, 1.1]]
+    },
+    "hind_leg": {
+      "mirror": true, "parent": "spine", "parent_index": 6,
+      "points": [[2.3, 1.6, 5.8, 2.0], [2.7, 0.6, 3.8, 1.5], [2.8, 2.2, 1.9, 1.05], [2.9, 1.5, 0.6, 1.05]]
+    }
+  },
+
+  "masses": [
+    {"note": "shoulder",  "mirror": true, "at": [2.4, -4.6, 6.3],  "radii": [1.9, 2.3, 2.4]},
+    {"note": "forearm",   "mirror": true, "at": [2.9, -5.3, 3.6],  "radii": [1.35, 1.4, 1.7]},
+    {"note": "haunch",    "mirror": true, "at": [2.3, 1.6, 6.0],   "radii": [1.9, 2.5, 2.4]},
+    {"note": "front paw", "mirror": true, "at": [3.0, -5.9, 0.6],  "radii": [1.25, 1.5, 0.65]},
+    {"note": "hind paw",  "mirror": true, "at": [2.9, 1.4, 0.6],   "radii": [1.2, 1.45, 0.65]},
+    {"note": "cheek/jaw", "mirror": true, "at": [1.1, -9.6, 5.0],  "radii": [1.0, 1.4, 0.9]},
+    {"note": "brow",      "mirror": true, "at": [0.9, -9.5, 6.6],  "radii": [0.8, 0.9, 0.55]},
+    {"note": "chest",     "at": [0, -6.2, 5.6],  "radii": [2.4, 2.0, 2.5]},
+    {"note": "belly",     "at": [0, -1.5, 5.6],  "radii": [2.6, 3.6, 2.2]},
+    {"note": "muzzle",    "at": [0, -10.6, 5.2], "radii": [1.15, 1.0, 0.85]},
+    {"note": "chin",      "at": [0, -10.0, 4.3], "radii": [0.8, 0.9, 0.6]}
+  ],
+
+  "parts": [
+    {"role": "horn", "type": "tube", "mirror": true,
+     "note": "ram horn: up/out from the skull, back, down, then forward past the cheek, with an air gap",
+     "points": [[1.4, -8.7, 7.4, 0.65], [2.7, -8.0, 8.5, 0.62], [3.9, -7.0, 8.1, 0.55], [4.4, -6.8, 6.6, 0.45],
+                [4.1, -7.9, 5.3, 0.33], [3.6, -9.2, 5.2, 0.2], [3.4, -10.1, 5.8, 0.06]]},
+
+    {"role": "eye", "type": "sphere", "mirror": true, "radius": 0.26, "at": [[0.95, -10.05, 6.1]]},
+
+    {"role": "claw", "type": "spike", "mirror": true, "length": 0.95, "radius": 0.25, "sides": 6, "dir": [0, -1, -0.45],
+     "at": [[2.3, -7.1, 0.5], [2.95, -7.25, 0.5], [3.6, -7.1, 0.5],
+            [2.25, -0.05, 0.5], [2.9, -0.2, 0.5], [3.5, -0.05, 0.5]]},
+
+    {"role": "claw", "type": "spike", "mirror": true, "length": 0.6, "radius": 0.2, "sides": 6, "dir": [0.25, -0.4, 0.85],
+     "note": "lower tusks", "at": [[0.6, -10.9, 4.6]]},
+
+    {"role": "crystal", "type": "crystal", "mirror": false, "sides": 6,
+     "note": "dorsal ridge on the centerline, biggest over the shoulders",
+     "at":     [[0, -6.2, 10.6], [0, -3.2, 11.0], [0, -0.2, 10.8], [0, 2.6, 10.0]],
+     "dir":    [[0, -0.2, 1],    [0, -0.05, 1],   [0, 0.1, 1],     [0, 0.3, 1]],
+     "length": [2.6, 3.6, 3.0, 2.1],
+     "radius": [0.6, 0.78, 0.66, 0.5]},
+
+    {"role": "crystal", "type": "crystal", "mirror": true, "sides": 6,
+     "note": "flank crystals beside the ridge and one on each shoulder",
+     "at":     [[1.7, -4.8, 10.3], [1.8, -1.6, 10.2], [1.6, 1.2, 9.7], [3.6, -4.0, 7.9]],
+     "dir":    [[0.5, -0.1, 1],    [0.5, 0, 1],      [0.45, 0.2, 1],  [0.7, -0.3, 0.7]],
+     "length": [1.9, 2.2, 1.6, 1.6],
+     "radius": [0.45, 0.5, 0.4, 0.42]},
+
+    {"role": "plate", "type": "scatter_plates", "mirror": true, "seed": 7,
+     "note": "stone shell over skull, neck and back, cast down onto the body",
+     "count": 26, "x": [0.0, 3.6], "y": [-10.2, 4.6], "z_min": 6.2, "size": [2.0, 3.0], "spacing": 0.5, "thickness": 0.6},
+
+    {"role": "plate", "type": "scatter_plates", "mirror": true, "seed": 11,
+     "note": "tail scales",
+     "count": 12, "x": [0.0, 0.7], "y": [5.0, 12.4], "z_min": 4.6, "size": [0.9, 1.4], "spacing": 0.6, "thickness": 0.4},
+
+    {"role": "plate", "type": "spike", "mirror": true, "sides": 5, "length": 1.4, "radius": 0.4,
+     "note": "spiky tail club", "dir": [0.6, 0.4, 0.7], "at": [[0.3, 12.6, 6.3], [0.35, 11.9, 5.6], [0.3, 13.1, 5.6]]}
+  ],
+
+  "expect": {"horn": 2, "eye": 2, "claw": 14, "crystal": 12}
+}
